@@ -1,0 +1,37 @@
+# ChargeEV (demo em Java)
+
+Demonstração bem simples do ChargeEV, feita com Java Swing.
+Não tem banco de dados nem validação: tudo fica em listas na memória (`Dados.java`).
+
+## Como executar
+
+Dê dois cliques em `executar.bat`, ou no terminal:
+
+```
+javac -encoding UTF-8 -d bin src\*.java
+java -cp bin Main
+```
+
+## Arquivos
+
+| Arquivo | O que faz |
+|---|---|
+| `Main.java` | Abre a janela com as abas |
+| `Dados.java` | Listas na memória + dados de exemplo |
+| `Motorista.java`, `Veiculo.java` | Classes do motorista e do veículo |
+| `PontoDeRecarga.java` | Classe do ponto de recarga |
+| `Reserva.java` | Classe da reserva |
+| `TelaMotorista.java` | F1 – Cadastrar motorista e veículo |
+| `TelaPonto.java` | F2 – Cadastrar ponto de recarga |
+| `TelaBusca.java` | F4 – Buscar pontos com filtros |
+| `TelaReserva.java` | F5 – Reservar e pagar a taxa |
+| `TelaRecarga.java` | F6 – Iniciar recarga e acompanhar em tempo real |
+| `TelaMonitoramento.java` | F10 – Monitorar pontos e demanda de energia |
+
+## Roteiro sugerido para a apresentação
+
+1. **F1**: cadastre um motorista novo.
+2. **F4**: busque pontos com conector CCS2.
+3. **F5**: reserve o Ponto 03 pagando com Pix.
+4. **F6**: inicie a recarga no Ponto 03 e veja a bateria subir.
+5. **F10**: com o Ponto 01 e o Ponto 03 em uso, a demanda passa de 75 kW e aparece o alerta.
