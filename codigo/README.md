@@ -17,6 +17,14 @@ O visual usa a biblioteca [FlatLaf](https://www.formdev.com/flatlaf/) e o mapa d
 [JXMapViewer2](https://github.com/msteiger/jxmapviewer2) com OpenStreetMap (precisa de internet).
 Os `.jar` ficam na pasta `lib/`.
 
+## Criar o executável (ChargeEV.exe)
+
+Dê dois cliques em `criar-exe.bat`. Ele gera a pasta `dist\ChargeEV\` com o `ChargeEV.exe`,
+que abre com dois cliques e já traz o Java junto: dá para copiar a pasta inteira para outro
+computador, mesmo sem Java instalado. Rode de novo sempre que mudar o código.
+
+Para criar o executável é preciso o JDK 21 (que tem o `jpackage`). O ícone fica em `icone\chargeev.ico`.
+
 ## Arquivos
 
 | Arquivo | O que faz |

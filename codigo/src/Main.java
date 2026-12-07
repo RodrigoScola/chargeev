@@ -2,6 +2,10 @@ import com.formdev.flatlaf.FlatLightLaf;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.geom.Path2D;
+import java.awt.geom.RoundRectangle2D;
+import java.awt.image.BufferedImage;
+import java.util.List;
 
 public class Main {
     static final Color VERDE = new Color(0x10B981);
@@ -33,6 +37,7 @@ public class Main {
         janela.setSize(900, 620);
         janela.setLocationRelativeTo(null);
         janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        janela.setIconImages(List.of(desenharIcone(16), desenharIcone(32), desenharIcone(48), desenharIcone(256)));
         janela.setVisible(true);
     }
 
@@ -75,6 +80,28 @@ public class Main {
         botao.putClientProperty("FlatLaf.style",
                 "background: #FFFFFF; foreground: #374151; borderColor: #D1D5DB;"
                 + "hoverBackground: #F3F4F6; hoverBorderColor: #9CA3AF; pressedBackground: #E5E7EB");
+    }
+
+    static BufferedImage desenharIcone(int tamanho) {
+        BufferedImage img = new BufferedImage(tamanho, tamanho, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = img.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        double t = tamanho;
+        g.setPaint(new GradientPaint(0, 0, VERDE, (float) t, (float) t, VERDE_ESCURO));
+        g.fill(new RoundRectangle2D.Double(0, 0, t, t, t * 0.4, t * 0.4));
+
+        Path2D raio = new Path2D.Double();
+        raio.moveTo(t * 0.58, t * 0.10);
+        raio.lineTo(t * 0.24, t * 0.56);
+        raio.lineTo(t * 0.47, t * 0.56);
+        raio.lineTo(t * 0.40, t * 0.90);
+        raio.lineTo(t * 0.76, t * 0.42);
+        raio.lineTo(t * 0.53, t * 0.42);
+        raio.closePath();
+        g.setColor(Color.WHITE);
+        g.fill(raio);
+        g.dispose();
+        return img;
     }
 
     static JPanel criarCabecalho() {
