@@ -1,4 +1,3 @@
-// Motorista que usa o aplicativo
 public class Motorista {
     public String nome;
     public String cpf;

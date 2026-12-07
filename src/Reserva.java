@@ -1,11 +1,10 @@
-// Reserva de um ponto de recarga
 public class Reserva {
-    public static final double TAXA = 5.00; // taxa de reserva em R$
+    public static final double TAXA = 5.00;
 
     public Motorista motorista;
     public PontoDeRecarga ponto;
     public String horario;
-    public String pagamento; // Pix ou Cartão
+    public String pagamento;
 
     public Reserva(Motorista motorista, PontoDeRecarga ponto, String horario, String pagamento) {
         this.motorista = motorista;

@@ -1,16 +1,21 @@
 # ChargeEV (demo em Java)
 
 Demonstração bem simples do ChargeEV, feita com Java Swing.
-Não tem banco de dados nem validação: tudo fica em listas na memória (`Dados.java`).
+Não tem banco de dados: tudo fica em listas na memória (`Dados.java`).
+Os cadastros de motorista e de ponto de recarga validam os campos (`Validacao.java`).
 
 ## Como executar
 
 Dê dois cliques em `executar.bat`, ou no terminal:
 
 ```
-javac -encoding UTF-8 -d bin src\*.java
-java -cp bin Main
+javac -encoding UTF-8 -cp lib\* -d bin src\*.java
+java -cp "bin;lib\*" Main
 ```
+
+O visual usa a biblioteca [FlatLaf](https://www.formdev.com/flatlaf/) e o mapa da busca usa
+[JXMapViewer2](https://github.com/msteiger/jxmapviewer2) com OpenStreetMap (precisa de internet).
+Os `.jar` ficam na pasta `lib/`.
 
 ## Arquivos
 
@@ -23,7 +28,9 @@ java -cp bin Main
 | `Reserva.java` | Classe da reserva |
 | `TelaMotorista.java` | F1 – Cadastrar motorista e veículo |
 | `TelaPonto.java` | F2 – Cadastrar ponto de recarga |
-| `TelaBusca.java` | F4 – Buscar pontos com filtros |
+| `TelaBusca.java` | F4 – Buscar pontos com filtros e ver no mapa |
+| `MapaPontos.java` | Mapa com os pontos de recarga (usado na busca) |
+| `Validacao.java` | Regras de validação dos formulários (CPF, e-mail, números) |
 | `TelaReserva.java` | F5 – Reservar e pagar a taxa |
 | `TelaRecarga.java` | F6 – Iniciar recarga e acompanhar em tempo real |
 | `TelaMonitoramento.java` | F10 – Monitorar pontos e demanda de energia |

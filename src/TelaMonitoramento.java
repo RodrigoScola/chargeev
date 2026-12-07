@@ -1,9 +1,8 @@
 import javax.swing.*;
 import java.awt.*;
 
-// F10 - Monitorar os pontos e a demanda de energia do estabelecimento
 public class TelaMonitoramento extends JPanel {
-    static final double LIMITE = 75; // limite de demanda em kW
+    static final double LIMITE = 75;
 
     JLabel textoDemanda = new JLabel();
     JProgressBar barra = new JProgressBar(0, (int) LIMITE);
@@ -11,9 +10,9 @@ public class TelaMonitoramento extends JPanel {
     JTextArea lista = new JTextArea();
 
     public TelaMonitoramento() {
-        textoDemanda.setFont(new Font("SansSerif", Font.BOLD, 20));
-        textoAlerta.setFont(new Font("SansSerif", Font.BOLD, 16));
-        textoAlerta.setForeground(Color.RED);
+        textoDemanda.setFont(textoDemanda.getFont().deriveFont(Font.BOLD, 20f));
+        textoAlerta.setFont(textoAlerta.getFont().deriveFont(Font.BOLD, 16f));
+        textoAlerta.setForeground(new Color(0xDC2626));
 
         JPanel topo = new JPanel(new GridLayout(0, 1, 5, 5));
         topo.add(textoDemanda);
@@ -26,13 +25,11 @@ public class TelaMonitoramento extends JPanel {
         add(topo, BorderLayout.NORTH);
         add(new JScrollPane(lista), BorderLayout.CENTER);
 
-        // Atualiza a tela sozinha a cada 1 segundo (tempo real)
         new Timer(1000, e -> atualizar()).start();
         atualizar();
     }
 
     void atualizar() {
-        // Demanda = soma da potência dos pontos que estão em uso
         double demanda = 0;
         lista.setText("Status dos pontos:\n");
         for (PontoDeRecarga p : Dados.pontos) {

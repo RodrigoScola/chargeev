@@ -1,7 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
 
-// F6 - Iniciar a recarga (QR Code) e acompanhar em tempo real
 public class TelaRecarga extends JPanel {
     JComboBox<PontoDeRecarga> campoPonto = new JComboBox<>();
     JLabel textoBateria = new JLabel("Bateria: -");
@@ -9,7 +8,6 @@ public class TelaRecarga extends JPanel {
     JLabel textoTempo = new JLabel("Tempo: -");
     JLabel textoCusto = new JLabel("Custo: -");
 
-    // O Timer chama passarUmSegundo() a cada 1000 ms (1 segundo)
     Timer relogio = new Timer(1000, e -> passarUmSegundo());
 
     PontoDeRecarga ponto;
@@ -29,9 +27,14 @@ public class TelaRecarga extends JPanel {
         formulario.add(botaoIniciar);
         formulario.add(botaoEncerrar);
 
-        JPanel painel = new JPanel(new GridLayout(0, 1, 5, 5));
+        JPanel painel = new JPanel(new GridLayout(2, 2, 12, 12));
         for (JLabel texto : new JLabel[] { textoBateria, textoEnergia, textoTempo, textoCusto }) {
-            texto.setFont(new Font("SansSerif", Font.BOLD, 22));
+            texto.setFont(texto.getFont().deriveFont(Font.BOLD, 26f));
+            texto.setForeground(Main.VERDE_ESCURO);
+            texto.setHorizontalAlignment(SwingConstants.CENTER);
+            texto.setOpaque(true);
+            texto.setBackground(Color.WHITE);
+            texto.setBorder(BorderFactory.createLineBorder(new Color(0xE5E7EB)));
             painel.add(texto);
         }
 
@@ -78,7 +81,6 @@ public class TelaRecarga extends JPanel {
         textoCusto.setText("Custo: R$ " + String.format("%.2f", custo));
     }
 
-    // Recarrega a lista de carregadores (chamado quando trocamos de aba)
     void atualizar() {
         campoPonto.removeAllItems();
         for (PontoDeRecarga p : Dados.pontos) {

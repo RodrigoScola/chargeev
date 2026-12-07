@@ -1,7 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
 
-// F5 - Reservar ponto de recarga e pagar a taxa de reserva
 public class TelaReserva extends JPanel {
     JComboBox<Motorista> campoMotorista = new JComboBox<>();
     JComboBox<PontoDeRecarga> campoPonto = new JComboBox<>();
@@ -46,7 +45,6 @@ public class TelaReserva extends JPanel {
         atualizar();
     }
 
-    // Recarrega as listas (chamado quando trocamos de aba)
     void atualizar() {
         campoMotorista.removeAllItems();
         for (Motorista m : Dados.motoristas) {

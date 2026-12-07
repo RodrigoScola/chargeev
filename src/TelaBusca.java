@@ -1,12 +1,14 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
-// F4 - Localizar pontos de recarga usando filtros
 public class TelaBusca extends JPanel {
     JComboBox<String> campoConector = new JComboBox<>(Dados.CONECTORES);
     JTextField campoPrecoMaximo = new JTextField("3.00");
     JCheckBox campoSomenteDisponiveis = new JCheckBox("Somente disponíveis");
-    JTextArea resultado = new JTextArea();
+    DefaultListModel<PontoDeRecarga> resultado = new DefaultListModel<>();
+    JList<PontoDeRecarga> lista = new JList<>(resultado);
+    MapaPontos mapa = new MapaPontos();
 
     public TelaBusca() {
         JButton botao = new JButton("Buscar");
@@ -22,11 +24,35 @@ public class TelaBusca extends JPanel {
         formulario.add(new JLabel());
         formulario.add(botao);
 
-        resultado.setEditable(false);
+        lista.addListSelectionListener(e -> {
+            PontoDeRecarga p = lista.getSelectedValue();
+            if (p != null) mapa.focar(p);
+        });
+
+        JScrollPane rolagem = new JScrollPane(lista);
+        rolagem.setBorder(BorderFactory.createTitledBorder("Pontos encontrados"));
+        rolagem.setMinimumSize(new Dimension(200, 0));
+        rolagem.setPreferredSize(new Dimension(340, 0));
+        mapa.setPreferredSize(new Dimension(500, 0));
+
+        JSplitPane divisao = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, rolagem, mapa);
+        divisao.setResizeWeight(0.3);
+        divisao.setBorder(null);
+
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         add(formulario, BorderLayout.NORTH);
-        add(new JScrollPane(resultado), BorderLayout.CENTER);
+        add(divisao, BorderLayout.CENTER);
+
+        mostrarTodos();
+    }
+
+    void mostrarTodos() {
+        resultado.clear();
+        for (PontoDeRecarga p : Dados.pontos) {
+            resultado.addElement(p);
+        }
+        mapa.mostrar(Dados.pontos);
     }
 
     void buscar() {
@@ -34,13 +60,19 @@ public class TelaBusca extends JPanel {
         double precoMaximo = Double.parseDouble(campoPrecoMaximo.getText());
         boolean somenteDisponiveis = campoSomenteDisponiveis.isSelected();
 
-        resultado.setText("Pontos encontrados:\n");
+        ArrayList<PontoDeRecarga> encontrados = new ArrayList<>();
         for (PontoDeRecarga p : Dados.pontos) {
             if (!p.conector.equals(conector)) continue;
             if (p.tarifa > precoMaximo) continue;
             if (somenteDisponiveis && !p.status.equals("Disponível")) continue;
 
-            resultado.append(p + "\n");
+            encontrados.add(p);
         }
+
+        resultado.clear();
+        for (PontoDeRecarga p : encontrados) {
+            resultado.addElement(p);
+        }
+        mapa.mostrar(encontrados);
     }
 }

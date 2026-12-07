@@ -1,4 +1,3 @@
-// Veículo elétrico do motorista
 public class Veiculo {
     public String modelo;
     public String conector;
